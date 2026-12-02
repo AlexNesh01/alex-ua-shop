@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://alex1ua.netlify.app/sitemap.xml
+Sitemap: https://alexnesh01.github.io/alex-ua-shop/sitemap.xml
