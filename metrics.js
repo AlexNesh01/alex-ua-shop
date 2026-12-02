@@ -1,15 +1,18 @@
 /* Счётчик посещений Cloudflare Web Analytics.
-   Токен выдан в панели Cloudflare для сайта alex1ua.netlify.app.
-   Если понадобится отключить счётчик — впишите пустой токен: var token = '';
+   Токенов два: старый адрес (netlify) и новый (GitHub Pages).
+   Нужный выбирается по домену, на котором открыт сайт, — считаются оба адреса.
+   Чтобы отключить счётчик — уберите токен нужного домена из TOKENS.
 
    ── INP FIX ──────────────────────────────────────────────────────
-   Маяк Cloudflare (beacon.min.js) загружался сразу при старте страницы
-   и мог добавлять свой обработчик кликов для трекинга исходящих ссылок.
-   Теперь загрузка отложена до момента, когда браузер простаивает
-   (requestIdleCallback), — маяк не мешает пользовательским кликам.
+   Маяк Cloudflare (beacon.min.js) загружается не сразу, а в момент простоя
+   браузера (requestIdleCallback), чтобы не мешать пользовательским кликам.
    ───────────────────────────────────────────────────────────────── */
 (function () {
-  var token = 'bf62233926a543dca4df091cf2220d90';
+  var TOKENS = {
+    'alex1ua.netlify.app': 'bf62233926a543dca4df091cf2220d90',
+    'alexnesh01.github.io': 'e78f844e8d3445d58bd3a89b27d2af33'
+  };
+  var token = TOKENS[location.hostname];
   if (!token) return;
   if (location.protocol === 'file:') return;
   if (navigator.doNotTrack === '1') return;
@@ -23,8 +26,7 @@
   }
 
   /* Откладываем загрузку маяка до момента простоя главного потока.
-     Если браузер не поддерживает requestIdleCallback — используем
-     setTimeout с задержкой 1.5 секунды после загрузки страницы. */
+     Если браузер не поддерживает requestIdleCallback — setTimeout 1.5 с. */
   function scheduleBeacon() {
     if ('requestIdleCallback' in window) {
       requestIdleCallback(loadBeacon, { timeout: 3000 });
