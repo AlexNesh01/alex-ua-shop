@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin.html
-
-Sitemap: https://alexnesh01.github.io/alex-ua-shop/sitemap.xml
